@@ -1,47 +1,27 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'services/api_config.dart';
+import 'models/pengguna.dart';
+import 'screens/home_router.dart';
+import 'screens/login_screen.dart';
+import 'services/auth_service.dart';
+import 'theme/app_theme.dart';
 
-void main() => runApp(const MyApp());
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(home: TesKoneksi());
-  }
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final user = await AuthService.sesiTersimpan();
+  runApp(MyApp(user: user));
 }
 
-class TesKoneksi extends StatelessWidget {
-  const TesKoneksi({super.key});
-
-  Future<List<String>> ambilKategori() async {
-    final res = await http.get(Uri.parse('$baseUrl/cek.php'));
-    final data = jsonDecode(res.body);
-    return List<String>.from(data['kategori']);
-  }
+class MyApp extends StatelessWidget {
+  final Pengguna? user;
+  const MyApp({super.key, this.user});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Tes Koneksi ADUIN')),
-      body: FutureBuilder<List<String>>(
-        future: ambilKategori(),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snapshot.hasError) {
-            return Center(child: Text('Gagal: ${snapshot.error}'));
-          }
-          final data = snapshot.data!;
-          return ListView(
-            children: [for (final k in data) ListTile(title: Text(k))],
-          );
-        },
-      ),
+    return MaterialApp(
+      title: 'ADUIN',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      home: user == null ? const LoginScreen() : HomeRouter(user: user!),
     );
   }
 }

@@ -161,7 +161,7 @@ CREATE TABLE IF NOT EXISTS `notifikasi` (
 DROP TABLE IF EXISTS `pengguna`;
 CREATE TABLE IF NOT EXISTS `pengguna` (
   `id_pengguna` int NOT NULL AUTO_INCREMENT,
-  `nim_username` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `username` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
   `nama` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
   `password` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
   `peran` enum('mahasiswa','prodi','fakultas') COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -170,7 +170,7 @@ CREATE TABLE IF NOT EXISTS `pengguna` (
   `id_fakultas` int NOT NULL,
   `id_prodi` int DEFAULT NULL,
   PRIMARY KEY (`id_pengguna`),
-  UNIQUE KEY `nim_username` (`nim_username`),
+  UNIQUE KEY `username` (`username`),
   KEY `id_fakultas` (`id_fakultas`),
   KEY `id_prodi` (`id_prodi`)
 ) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -179,7 +179,7 @@ CREATE TABLE IF NOT EXISTS `pengguna` (
 -- Dumping data for table `pengguna`
 --
 
-INSERT INTO `pengguna` (`id_pengguna`, `nim_username`, `nama`, `password`, `peran`, `email`, `angkatan`, `id_fakultas`, `id_prodi`) VALUES
+INSERT INTO `pengguna` (`id_pengguna`, `username`, `nama`, `password`, `peran`, `email`, `angkatan`, `id_fakultas`, `id_prodi`) VALUES
 (1, 'mahasiswa', 'Mahasiswa Contoh', '9464fb01de62761d5691f5eb89e80aa1e40a84bea6ee5d2ab5ca90efd9776b47', 'mahasiswa', 'mahasiswa@unjani.ac.id', '2024', 1, 1),
 (2, 'prodi.si', 'Admin Prodi Sistem Informasi', 'f2dd3595044ea86b3f1f5201b393d70d3e49b13dba3e4159878f933e09d770f2', 'prodi', 'prodi@unjani.ac.id', NULL, 1, 1),
 (3, 'fakultas', 'Fakultas Sains dan Informatika', '0310a682c4d58dafb8a6988799915ebb10e3613f2a6a50c08e4ae61bb1b7578b', 'fakultas', 'fakultas@unjani.ac.id', NULL, 1, NULL);
